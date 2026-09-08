@@ -45,7 +45,7 @@
 
 <main id="main">
 
-  <!-- 0 · Title page. Type on paper, no media above the fold. -->
+  <!-- 0 · Title page. Type on paper, no media above the fold. Short enough that the ink of chapter one shows beneath it. -->
   <section id="top" class="act act--title g-a" data-sc-act="flow">
     <div class="title">
       <p class="label title__brand">Sturdy Vanilla</p>
@@ -58,64 +58,121 @@
     </div>
   </section>
 
-  <!-- 1 · Chapter one. The farm. Ink, split, a wipe at the chapter boundary. -->
+  <!-- 1 · Chapter one. The farm. Ink, split. The estate from the air, then Lulu on it: two plates at two depths. -->
   <section id="ch-farm" class="act chapter g-b" data-sc-act="flow">
     <div class="spread spread--split">
       <div class="copy stack" data-sc-in data-sc-stagger="70">
-        <h2 class="display">The soil said no to tea.</h2>
+        <h2 class="display" data-sc-cue="0.04 1 0.16 0" data-sc-kinetic="words">The soil said no to tea.</h2>
         <p>My great-grandfather bought Ndali in the early sixties to grow tea. The soil was too alkaline, and the land sat wild for about thirty years. In 1998 my aunt, Lulu Sturdy, took it on. She tried pyrethrum, chillies, rice and coffee before she landed on vanilla, and the first pods were cured on the estate in 1999.</p>
         <p>Nine hundred of the estate's thousand acres are forest again. The vanilla grows underneath it.</p>
         <p>Ndali is my aunt's business and sells to the trade. Sturdy Vanilla is mine: the same vanilla, sold direct to home cooks.</p>
       </div>
-      <figure class="media media--bundle" data-sc-reveal="up" data-sc-reveal-at="0.16 0.58">
-        <img class="plate" src="assets/img/ch1-pods-bundle.jpg" width="780" height="720" alt="A bundle of cured Ndali vanilla pods, near black, tied with pale twine.">
-        <figcaption>Cured Ndali pods, tied for grading.</figcaption>
-      </figure>
+      <div class="media photos photos--farm">
+        <figure class="photo photo--aerial" data-sc-reveal="up" data-sc-reveal-at="0.06 0.38" data-sc-parallax="-0.35">
+          <picture><source srcset="assets/img/ch1-estate-aerial.webp" type="image/webp"><img class="plate" src="assets/img/ch1-estate-aerial.jpg" width="1600" height="844" alt="An aerial view of a forested crater lake with the Ndali estate's red-roofed buildings on its rim and the Rwenzori foothills beyond."></picture>
+          <figcaption>Ndali from the air: the crater lake, the estate's roofs, the Rwenzori foothills beyond.</figcaption>
+        </figure>
+        <figure class="photo photo--lulu" data-sc-reveal="left" data-sc-reveal-at="0.2 0.52" data-sc-parallax="0.45">
+          <picture><source srcset="assets/img/ch1-lulu-deck.webp" type="image/webp"><img class="plate" src="assets/img/ch1-lulu-deck.jpg" width="1400" height="690" loading="lazy" decoding="async" alt="Lulu Sturdy crouching on a wooden deck with her two dogs, the crater lakes and hills of the estate behind her at dusk."></picture>
+          <figcaption>Lulu Sturdy, on the estate.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- 2 · Chapter two. Fairtrade. Cream, trail, real figures ticking on entry. No act, so the counters fire once. -->
-  <section id="ch-fairtrade" class="act chapter g-a">
+  <!-- 2 · Chapter two. Fairtrade. Cream, trail. Lulu with the Rwenzori farmers, the figures ticking, the chairman's words. -->
+  <section id="ch-fairtrade" class="act chapter g-a" data-sc-act="flow">
     <div class="spread spread--trail">
       <div class="copy stack" data-sc-in data-sc-stagger="70">
-        <h2 class="display">What the premium actually bought.</h2>
-        <p>In 2005 the Rwenzori Vanilla Farmers became the first Fairtrade vanilla organisation in Africa. Around <span class="num" data-sc-count="0 2,000">2,000</span> farming families sell into it.</p>
+        <h2 class="display" data-sc-cue="0.04 1 0.16 0" data-sc-kinetic="words">What the premium actually bought.</h2>
+        <p>In 2005 the Rwenzori Vanilla Farmers became the first Fairtrade vanilla organisation in Africa. Around <span class="num" data-sc-count="0 2,000" data-sc-count-at="0.1 0.4">2,000</span> farming families sell into it.</p>
         <p>The premium has paid for 9 acres of land, a pharmacy, a school roofing project, a maize mill, beekeeping projects, educational scholarships and grants for medical operations.</p>
+        <aside class="quote">
+          <blockquote>
+            <p>When we receive the fair trade price for our vanilla, we receive 100% of that money for our work, and we have 100% control over how to use it.</p>
+          </blockquote>
+          <p class="caption">Joseph Mbusa, Chairman, Rwenzori Farmers Union.</p>
+        </aside>
       </div>
-      <aside class="media quote" data-sc-in>
-        <blockquote>
-          <p>When we receive the fair trade price for our vanilla, we receive 100% of that money for our work, and we have 100% control over how to use it.</p>
-        </blockquote>
-        <p class="caption">Joseph Mbusa, Chairman, Rwenzori Farmers Union.</p>
-      </aside>
+      <div class="media photos photos--fairtrade">
+        <figure class="photo photo--farmers" data-sc-reveal="iris" data-sc-reveal-at="0.05 0.4">
+          <picture><source srcset="assets/img/ch2-lulu-farmers.webp" type="image/webp"><img class="plate" src="assets/img/ch2-lulu-farmers.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Lulu Sturdy examining a vanilla pod for ripeness, with Rwenzori farmers gathered closely around her under the trees."></picture>
+          <figcaption>Lulu Sturdy with Rwenzori farmers, checking a pod for ripeness.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- 3 · Chapter three. The plant. Ink, lead, two layers in the media column. -->
+  <!-- 3 · Chapter three. The plant. Ink, lead. The hands and the flower: a photograph at one depth, the flower itself cut out at another. -->
   <section id="ch-plant" class="act chapter g-b" data-sc-act="flow">
     <div class="spread spread--lead">
       <div class="copy stack" data-sc-in data-sc-stagger="70">
-        <h2 class="display">Vanilla is an orchid, and it will not pollinate itself.</h2>
+        <h2 class="display" data-sc-cue="0.04 1 0.16 0" data-sc-kinetic="words">Vanilla is an orchid, and it will not pollinate itself.</h2>
         <p>Every flower is opened by hand with a pin or a whittled stick, within 8 hours of it opening, or it sets nothing. There is no machine for this anywhere in the world.</p>
         <p>The pod then stays on the vine for nine to eleven months. It is the second most expensive spice on earth after saffron, and the hand work is why. A Ndali pod weighs 7.5g. A supermarket pod weighs 2 to 3g.</p>
       </div>
       <figure class="media layers">
         <div class="layers__frame">
-          <div class="layers__shadow" data-sc-parallax="-0.5" aria-hidden="true"></div>
-          <div class="layers__front" data-sc-parallax="0.3">
-            <picture><source srcset="assets/img/ch3-spilt.webp" type="image/webp"><img src="assets/img/ch3-spilt.png" width="2048" height="2048" alt="A tin of Ndali vanilla powder on its side, the ground vanilla spilling out of it."></picture>
+          <div class="layers__plate" data-sc-reveal="up" data-sc-reveal-at="0.06 0.4" data-sc-parallax="-0.3">
+            <picture><source srcset="assets/img/ch3-pollination.webp" type="image/webp"><img class="plate" src="assets/img/ch3-pollination.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="A farmer's hands pollinating a vanilla orchid flower with a small pick."></picture>
+          </div>
+          <div class="layers__front" data-sc-parallax="0.6">
+            <picture><source srcset="assets/img/ch3-orchid.webp" type="image/webp"><img src="assets/img/ch3-orchid.png" width="521" height="730" loading="lazy" decoding="async" alt="A pale green vanilla orchid flower, fully open."></picture>
           </div>
         </div>
-        <figcaption>One 13g tin is six pods.</figcaption>
+        <figcaption>The flower, and the hands that open it. Eight hours, or nothing sets.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 4 · Chapter four. The tins. Cream, trail, the real footage and three cut-outs. -->
+  <!-- 3b · Chapter three, continued. The making: a rail of the estate's own photographs, panned sideways by the wheel. -->
+  <section id="ch-making" class="act rail-act g-b" data-sc-act="pan" data-sc-span="2.6" aria-label="Chapter three, continued: the making">
+    <div data-sc-stage class="rail__stage">
+      <div class="rail" data-sc-pan="0">
+        <div class="rail__lead stack">
+          <p class="label">Chapter three · continued</p>
+          <h2 class="display">Then the hands take over.</h2>
+          <p>Picked green, then blanched, sweated, dried, graded and steeped, all of it on the estate and most of it by hand. Nothing leaves the farm to be finished somewhere else.</p>
+          <p class="caption rail__hint">Scroll or swipe sideways for the photographs.</p>
+        </div>
+        <figure class="rail__item">
+          <picture><source srcset="assets/img/rail-harvest.webp" type="image/webp"><img src="assets/img/rail-harvest.jpg" width="1607" height="800" loading="lazy" decoding="async" alt="A smiling farm worker reaching up to harvest bunches of green vanilla pods from the vine."></picture>
+          <figcaption>Picked by hand, nine to eleven months after the flower.</figcaption>
+        </figure>
+        <figure class="rail__item">
+          <picture><source srcset="assets/img/rail-weighing.webp" type="image/webp"><img src="assets/img/rail-weighing.jpg" width="1200" height="798" loading="lazy" decoding="async" alt="Farmers gathered round as a bag of freshly picked vanilla is weighed on a hanging scale under the trees."></picture>
+          <figcaption>Weighed on a hanging scale, under the trees.</figcaption>
+        </figure>
+        <figure class="rail__item">
+          <picture><source srcset="assets/img/rail-blanching.webp" type="image/webp"><img src="assets/img/rail-blanching.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Three workers in red caps tipping a woven basket of green vanilla pods onto a blanching cloth."></picture>
+          <figcaption>Tipped onto the blanching cloth.</figcaption>
+        </figure>
+        <figure class="rail__item">
+          <picture><source srcset="assets/img/rail-sweating.webp" type="image/webp"><img src="assets/img/rail-sweating.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Workers wrapping freshly blanched vanilla beans in cloth as steam rises from them."></picture>
+          <figcaption>Wrapped to sweat. The steam is the start of curing.</figcaption>
+        </figure>
+        <figure class="rail__item">
+          <picture><source srcset="assets/img/rail-drying.webp" type="image/webp"><img src="assets/img/rail-drying.jpg" width="1931" height="800" loading="lazy" decoding="async" alt="Farm workers laying harvested vanilla pods out on bamboo drying racks in a forest clearing."></picture>
+          <figcaption>Dried on racks under the forest.</figcaption>
+        </figure>
+        <figure class="rail__item">
+          <picture><source srcset="assets/img/rail-grading.webp" type="image/webp"><img src="assets/img/rail-grading.jpg" width="1619" height="800" loading="lazy" decoding="async" alt="Three workers at a table sorting dried vanilla pods by length, wooden crates and a green bowl of beans around them."></picture>
+          <figcaption>Graded by length, by hand.</figcaption>
+        </figure>
+        <figure class="rail__item">
+          <picture><source srcset="assets/img/rail-extract.webp" type="image/webp"><img src="assets/img/rail-extract.jpg" width="800" height="800" loading="lazy" decoding="async" alt="A hand opening a tap on a large container, dark vanilla extract pouring into a bottle below."></picture>
+          <figcaption>Extract, drawn off on the farm.</figcaption>
+        </figure>
+        <div class="rail__end" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Chapter four. The tins. Cream, trail, three cut-outs that tilt toward the pointer. -->
   <section id="ch-tins" class="act chapter g-a" data-sc-act="flow">
     <div class="spread spread--trail">
       <div class="copy stack" data-sc-in data-sc-stagger="70">
-        <h2 class="display">Three forms of one thing.</h2>
+        <h2 class="display" data-sc-cue="0.04 1 0.16 0" data-sc-kinetic="words">Three forms of one thing.</h2>
         <p>Pods, extract and powder, all from the same estate, all cured and milled on the farm. Nothing is shipped out green to be processed somewhere else. 100% vanilla, organic, Fairtrade, single estate.</p>
         <ul class="tins">
           <li>
@@ -132,16 +189,16 @@
       </div>
       <div class="media tins-media">
         <div class="cutouts" role="img" aria-label="The three tins side by side: the pods tube, the extract bottle and the powder tin.">
-          <figure class="cutout cutout--extract" data-sc-reveal="up" data-sc-reveal-at="0.14 0.40"><picture><source srcset="assets/img/tin-extract.webp" type="image/webp"><img src="assets/img/tin-extract.png" alt=""></picture></figure>
-          <figure class="cutout cutout--powder" data-sc-reveal="up" data-sc-reveal-at="0.26 0.52"><picture><source srcset="assets/img/tin-powder.webp" type="image/webp"><img src="assets/img/tin-powder.png" alt=""></picture></figure>
-          <figure class="cutout cutout--pods" data-sc-reveal="up" data-sc-reveal-at="0.38 0.64"><picture><source srcset="assets/img/tin-pods.webp" type="image/webp"><img src="assets/img/tin-pods.png" alt=""></picture></figure>
+          <figure class="cutout cutout--extract" data-sc-reveal="down" data-sc-reveal-at="0.12 0.38" data-sc-tilt="7"><picture><source srcset="assets/img/tin-extract.webp" type="image/webp"><img src="assets/img/tin-extract.png" loading="lazy" decoding="async" alt=""></picture></figure>
+          <figure class="cutout cutout--powder" data-sc-reveal="down" data-sc-reveal-at="0.22 0.48" data-sc-tilt="7"><picture><source srcset="assets/img/tin-powder.webp" type="image/webp"><img src="assets/img/tin-powder.png" loading="lazy" decoding="async" alt=""></picture></figure>
+          <figure class="cutout cutout--pods" data-sc-reveal="down" data-sc-reveal-at="0.32 0.58" data-sc-tilt="7"><picture><source srcset="assets/img/tin-pods.webp" type="image/webp"><img src="assets/img/tin-pods.png" loading="lazy" decoding="async" alt=""></picture></figure>
         </div>
         <p class="caption">Pods, extract and powder.</p>
       </div>
     </div>
   </section>
 
-  <!-- 5 · Intertitle. The authored silence before the peak. -->
+  <!-- 5 · Intertitle. The authored silence before the peak. Shorter than it was: a breath, not a page. -->
   <section id="ch-silence" class="act intertitle g-a">
     <p class="display intertitle__line">Chapter five<br>The school</p>
   </section>
@@ -163,6 +220,24 @@
     </div>
   </section>
 
+  <!-- 6b · The school, in photographs. After the marks have settled, the faces. Same ink, so it reads as one chapter. -->
+  <section id="ch-faces" class="act chapter faces g-b" data-sc-act="flow" aria-label="The school, in photographs">
+    <div class="faces__grid">
+      <figure class="photo faces__a" data-sc-reveal="up" data-sc-reveal-at="0.05 0.36">
+        <picture><source srcset="assets/img/ch6-school-yoga.webp" type="image/webp"><img class="plate" src="assets/img/ch6-school-yoga.jpg" width="1600" height="1101" loading="lazy" decoding="async" alt="A boy from Sadhguru School holding a yoga pose in white clothing on a red mat inside a thatched hall."></picture>
+        <figcaption>Yoga, every day.</figcaption>
+      </figure>
+      <figure class="photo faces__b" data-sc-reveal="left" data-sc-reveal-at="0.16 0.46">
+        <picture><source srcset="assets/img/ch6-school-tree.webp" type="image/webp"><img class="plate" src="assets/img/ch6-school-tree.jpg" width="1024" height="860" loading="lazy" decoding="async" alt="Three smiling children in red Sadhguru School t-shirts beside a tree trunk in dappled sunlight."></picture>
+        <figcaption>Sadhguru School pupils.</figcaption>
+      </figure>
+      <figure class="photo faces__c" data-sc-reveal="up" data-sc-reveal-at="0.26 0.56">
+        <picture><source srcset="assets/img/ch6-school-portraits.webp" type="image/webp"><img class="plate" src="assets/img/ch6-school-portraits.jpg" width="1600" height="800" loading="lazy" decoding="async" alt="Sadhguru School pupils, wearing face masks, around a table covered with their charcoal portrait drawings."></picture>
+        <figcaption>Pupils with their charcoal portraits.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- 7 · Colophon. Cream, holds. Footer inside, nothing after it. -->
   <section id="ch-shop" class="act colophon g-a" data-sc-act="flow">
     <div class="spread spread--split colophon__spread">
@@ -178,7 +253,7 @@
     </div>
     <footer class="foot">
       <img class="fhrs" src="assets/img/fhrs-5.svg" width="259" height="144" alt="Food Hygiene Rating five, very good.">
-      <p class="caption">Joe Sturdy, Sturdy Vanilla, Frome, Somerset, United Kingdom. <a href="privacy.html" data-legal="privacy">Privacy</a> · <a href="terms.html" data-legal="terms">Terms</a> · <a href="creators.html">For creators</a></p>
+      <p class="caption">Joe Sturdy, Sturdy Vanilla, Frome, Somerset, United Kingdom. Photographs of the estate by Ndali Vanilla. <a href="privacy.html" data-legal="privacy">Privacy</a> · <a href="terms.html" data-legal="terms">Terms</a> · <a href="creators.html" data-legal="creators">For creators</a></p>
     </footer>
   </section>
 
@@ -188,7 +263,7 @@
 <dialog id="legal" class="legal" aria-labelledby="legal-title">
   <div class="legal__panel">
     <div class="legal__bar">
-      <p class="label">The small print</p>
+      <p class="label legal__kind">The small print</p>
       <button class="legal__close" type="button" autofocus>Close</button>
     </div>
     <div class="legal__doc" id="legal-doc"></div>

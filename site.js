@@ -3,7 +3,7 @@
    2. mount the engine
    3. the vine (the signature move): one stroke drawn by scroll, a node per chapter, real links
    4. one-shot videos in the media columns (play once at half visibility, hold the last frame)
-   5. the small print dialog (privacy and terms fetched from their real pages)
+   5. the small print dialog (privacy, terms and the creator brief, fetched from their real pages)
    The engine (scrollcraft.js) is never edited. */
 (function () {
   'use strict';
@@ -111,11 +111,18 @@
       var flip = 1;
       for (var ly = 240; ly < H - 240; ly += 320) {
         var p = nearest(ly);
+        /* the <g> carries the placement; the path inside it unfurls from the stem point (CSS transform,
+           which would otherwise override an SVG transform attribute on the same element) */
+        var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + (flip > 0 ? -58 : 58) + ')' + (flip > 0 ? '' : ' scale(-1 1)'));
+        var inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        inner.setAttribute('class', 'vine__leaf');
         var leaf = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         leaf.setAttribute('d', leafD);
-        leaf.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + (flip > 0 ? -58 : 58) + ')' + (flip > 0 ? '' : ' scale(-1 1)'));
-        leavesG.appendChild(leaf);
-        leaves.push({ el: leaf, s: p.s });
+        inner.appendChild(leaf);
+        g.appendChild(inner);
+        leavesG.appendChild(g);
+        leaves.push({ el: g, s: p.s });
         flip = -flip;
       }
 
@@ -231,7 +238,7 @@
     }
   }
 
-  /* ---- 5. the small print ---- */
+  /* ---- 5. the small print, and the creator brief (same dialog, wider panel) ---- */
   var dlg = document.getElementById('legal');
   var doc = document.getElementById('legal-doc');
   if (dlg && doc && typeof dlg.showModal === 'function') {
@@ -246,8 +253,9 @@
         return r.text();
       }).then(function (html) {
         var d = new DOMParser().parseFromString(html, 'text/html');
-        var main = d.querySelector('#doc') || d.querySelector('main') || d.body;
-        cache[url] = main.innerHTML;
+        var main = d.querySelector('#doc') || d.querySelector('.sheet') || d.querySelector('main') || d.body;
+        /* the brief's own wrapper carries the class its dialog styles hang off, so keep it */
+        cache[url] = main.classList.contains('sheet') ? main.outerHTML : main.innerHTML;
         return cache[url];
       });
     }
@@ -258,6 +266,10 @@
         doc.innerHTML = html;
         var h1 = doc.querySelector('h1');
         if (h1) h1.id = 'legal-title';
+        var panel = dlg.querySelector('.legal__panel');
+        panel.classList.toggle('legal__panel--wide', which === 'creators');
+        var kind = dlg.querySelector('.legal__kind');
+        if (kind) kind.textContent = which === 'creators' ? 'For creators' : 'The small print';
         doc.scrollTop = 0;
         if (!dlg.open) dlg.showModal();
         if (location.hash !== '#' + which) history.replaceState(null, '', '#' + which);
@@ -273,12 +285,12 @@
     dlg.querySelector('.legal__close').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function () {
-      if (/^#(privacy|terms)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+      if (/^#(privacy|terms|creators)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
       if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
     });
 
     function fromHash() {
-      var m = /^#(privacy|terms)$/.exec(location.hash);
+      var m = /^#(privacy|terms|creators)$/.exec(location.hash);
       if (m) open(m[1], null); else if (dlg.open) dlg.close();
     }
     window.addEventListener('hashchange', fromHash);

@@ -113,12 +113,12 @@ a:hover { text-decoration-color: currentColor; }
 
 /* ---------------------------------------------------------------- layout -- */
 .act { position: relative; padding-left: var(--gutter-vine); scroll-margin-top: 0; }
-.chapter { padding-block: clamp(64px, 12vh, 128px); }
+.chapter { padding-block: clamp(48px, 8vh, 88px); }
 .spread {
   display: grid;
   grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
   column-gap: clamp(32px, 6vw, 96px);
-  row-gap: var(--s6);
+  row-gap: var(--s4);
   align-items: start;
   padding-inline: var(--gutter);
   max-width: calc(var(--sc-maxw) + var(--gutter) * 2);
@@ -126,35 +126,61 @@ a:hover { text-decoration-color: currentColor; }
 .spread--trail { grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); }
 .spread--trail .copy  { grid-column: 2; grid-row: 1; }
 .spread--trail .media { grid-column: 1; grid-row: 1; }
-.spread--split .media { margin-top: clamp(48px, 14vh, 176px); }
-.spread--lead .media  { margin-top: var(--s4); }
+.spread--split .media { margin-top: clamp(16px, 4vh, 48px); }
+.spread--lead .media  { margin-top: var(--s2); }
 
 .media .plate { box-shadow: 0 0 0 1px var(--gold); }   /* a printed plate edge, 1px, gold */
 
 /* title page */
-.act--title { min-height: 100svh; display: grid; }
-.title { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; padding: var(--s4) var(--gutter) clamp(48px, 10vh, 96px); }
+.act--title { min-height: 74svh; display: grid; }
+.title { display: grid; grid-template-rows: auto 1fr auto; min-height: 74svh; padding: var(--s4) var(--gutter) clamp(40px, 7vh, 72px); }
 .title__brand { align-self: start; }
 .title__body { align-self: center; max-width: 36rem; }
 .title__body .display { margin-bottom: var(--s3); }
 .title__cta { margin-top: var(--s3); }
 .title__byline { margin-top: var(--s4); }
 
-/* chapter one */
-.media--bundle { max-width: 520px; }
+/* photographs: a plate with its caption. Two in a column sit at two depths (parallax) and the
+   lower one overlaps the upper, so as the reader scrolls they slide past each other. */
+.photos { display: grid; grid-template-columns: 1fr; }
+.photo { max-width: 620px; }
+.photo figcaption { margin-top: var(--s2); }
+.photos--farm .photo--lulu { width: 76%; margin-left: auto; margin-top: var(--s1); position: relative; z-index: 1; }
+.photos--farm .photo--lulu figcaption { text-align: right; margin-left: auto; }
+.photos--fairtrade .photo--farmers { max-width: 440px; }
 
 /* chapter two */
 .quote { border-top: 1px solid var(--gold); padding-top: var(--s3); max-width: 30rem; }
+.stack > .quote { margin-top: var(--s4); }
 .quote blockquote p { max-width: 40ch; }
 .quote .caption { margin-top: var(--s2); }
 
-/* chapter three: two planes in one frame, copy never over them */
+/* chapter three: two planes in one frame, copy never over them. The photograph of the hands
+   sits back (it recedes as you scroll); the flower, cut out, sits forward and rides ahead of it. */
 .layers { max-width: 620px; }
-.layers__frame { position: relative; aspect-ratio: 1 / 1; }
-.layers__shadow { position: absolute; left: 6%; right: 6%; top: 30%; bottom: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); will-change: transform; }
-.layers__front { position: absolute; inset: 0; will-change: transform; }
+.layers__frame { position: relative; aspect-ratio: 5 / 6; }
+.layers__plate { position: absolute; left: 0; top: 0; width: 82%; will-change: transform; }
+.layers__front { position: absolute; right: 0; bottom: 4%; width: 44%; will-change: transform; filter: drop-shadow(0 18px 28px rgba(0,0,0,.45)); }
 .layers__front img { width: 100%; height: auto; }
 [data-sc-parallax] { transition: none; }
+
+/* chapter three, continued: the rail. One sticky stage, a row of the estate's photographs, panned
+   sideways by the wheel. The lead text is the first card so the chapter keeps its ranged-left start. */
+.rail-act { --rail-h: min(70svh, 720px); }
+.rail__stage { display: grid; align-items: center; background: var(--gb);
+  /* the vine's gutter stays plain ground: the rail fades out over 40px as it passes the gutter edge, so a
+     caption glyph crossing it dissolves rather than being sliced (the section behind is the same ground) */
+  -webkit-mask-image: linear-gradient(90deg, transparent var(--gutter-vine), #000 calc(var(--gutter-vine) + 40px));
+  mask-image: linear-gradient(90deg, transparent var(--gutter-vine), #000 calc(var(--gutter-vine) + 40px)); }
+.rail { display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); padding-left: calc(var(--gutter-vine) + max(var(--gutter), 48px)); width: max-content; }   /* the lead card starts past the 40px gutter fade */
+.rail__lead { flex: none; width: min(26rem, 64vw); padding-right: clamp(8px, 2vw, 32px); }
+.rail__hint { display: none; }
+.rail__item { flex: none; display: grid; grid-template-columns: max-content; grid-template-rows: var(--rail-h) auto; margin: 0; }
+.rail__item picture, .rail__item img { height: var(--rail-h); width: auto; max-width: none; display: block; }
+.rail__item img { box-shadow: 0 0 0 1px var(--gold); }
+.rail__item figcaption { margin-top: var(--s2); max-width: none; width: 0; min-width: 100%; }   /* exactly as wide as its photograph, never wider, so the two leave together */
+.rail__end { flex: none; width: var(--gutter); }
+.act.rail-act { padding-left: 0; }
 
 /* chapter four: the clip, then the three tins at their real relative scale on one shelf
    (the tube is 19cm, the bottle 11cm, the tin 6cm) */
@@ -168,7 +194,7 @@ a:hover { text-decoration-color: currentColor; }
 .cutout--powder  { height: 192px; }
 
 /* intertitle: the silence. Vertically centred, still ranged left. */
-.intertitle { min-height: 80svh; display: grid; align-content: center; padding-inline: var(--gutter); }
+.intertitle { min-height: 36svh; display: grid; align-content: center; padding-inline: calc(var(--gutter-vine) + var(--gutter)) var(--gutter); }
 .intertitle__line { font-weight: var(--wd); max-width: none; }
 
 /* chapter five: the peak. The clip is full-stage but composed with its marks on the
@@ -187,8 +213,16 @@ a:hover { text-decoration-color: currentColor; }
 .peak__close .caption { margin-top: var(--s2); }
 .peak__stage .peak__copy .caption { color: var(--t2); }
 
+/* the school, in photographs: one large plate and two beside it, wiped in one after another */
+.faces { padding-block: clamp(40px, 6vh, 72px) clamp(48px, 8vh, 88px); }
+.faces__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto; column-gap: clamp(24px, 3vw, 48px); row-gap: var(--s4); padding-inline: var(--gutter); max-width: calc(var(--sc-maxw) + var(--gutter) * 2); align-items: stretch; }
+.faces__a { grid-row: 1 / span 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.faces__a picture { display: block; min-height: 0; height: 100%; }
+.faces__a img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 40%; }
+.faces__grid .photo { max-width: none; }
+
 /* colophon */
-.colophon { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding-top: clamp(64px, 14vh, 136px); }
+.act.colophon { display: grid; grid-template-rows: auto auto; padding-top: clamp(56px, 9vh, 96px); }
 .colophon__spread { align-items: end; }
 .colophon__aside { max-width: 30rem; }
 .social { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -213,14 +247,16 @@ a:hover { text-decoration-color: currentColor; }
 .button:hover { background: var(--gold-deep); }
 .button:active { transform: scale(.97); }
 .button:focus-visible { outline-color: var(--on-ga); }
-.foot { padding: var(--s6) var(--gutter) var(--s4); border-top: 1px solid var(--rule); margin-top: var(--s8); }
+.foot { padding: var(--s4) var(--gutter) var(--s4); border-top: 1px solid var(--rule); margin-top: var(--s6); }
 
 /* ------------------------------------------------------------------ vine -- */
 .vine { position: absolute; top: 0; left: 0; width: var(--gutter-vine); z-index: 2; pointer-events: none; }
 .vine__svg { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; }
 .vine__stem { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: none; }
 .vine__leaves path { fill: color-mix(in oklab, var(--gold) 55%, transparent); stroke: var(--gold); stroke-width: 1; opacity: 0; transition: opacity 320ms var(--ease); }
-.vine__leaves path.is-open { opacity: 1; }
+.vine__leaf { transform: scale(.12); transition: transform 520ms var(--ease); }   /* an inner <g> with no SVG transform of its own: its origin is the stem point */
+.vine__leaves g.is-open path { opacity: 1; }
+.vine__leaves g.is-open .vine__leaf { transform: scale(1); }
 .vine__nodes { position: absolute; top: 0; left: 0; width: 100%; }
 .vine__node {
   position: absolute; pointer-events: auto;
@@ -277,6 +313,51 @@ a:hover { text-decoration-color: currentColor; }
 .legal__doc th, .legal__doc td { text-align: left; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .legal__doc th { text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--t2); }
 .legal__doc header, .legal__doc nav { display: none; }
+.legal__panel--wide { width: min(46rem, calc(100vw - 32px)); }
+/* the creator brief, on the back of the tin: same markup as creators.html, set at the small-print scale */
+.legal__doc .sheet { display: grid; gap: var(--s4); }
+.legal__doc .sheet p { margin-top: 0; }
+.legal__doc .masthead { display: grid; gap: var(--s2); }
+.legal__doc .rule-top { height: 2px; background: #000; }
+.legal__doc .eyebrow { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--cap); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.legal__doc .sheet h1 { font-size: var(--sm); }
+.legal__doc .sheet h2 { margin-top: 0; padding-bottom: 6px; border-bottom: 1px solid var(--rule); letter-spacing: .1em; text-transform: uppercase; }
+.legal__doc .sheet h3, .legal__doc .sheet h4 { font-size: var(--cap); font-weight: 600; margin: 0; }
+.legal__doc .sheet section { display: grid; gap: var(--s2); }
+.legal__doc .standfirst, .legal__doc .fact .cap, .legal__doc .step-body p, .legal__doc .hook .why, .legal__doc td .note, .legal__doc .colophon { color: var(--t2); }
+.legal__doc .timeline { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.legal__doc .timeline dt { font-weight: 600; font-variant-numeric: tabular-nums; }
+.legal__doc .timeline dd { margin: 0 0 8px; }
+.legal__doc .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.legal__doc .fact { background: var(--cream); padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.legal__doc .fact .num { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.legal__doc .steps { display: grid; }
+.legal__doc .step { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); align-items: start; }
+.legal__doc .step:last-child { border-bottom: 1px solid var(--rule); }
+.legal__doc .step .n { font-weight: 600; font-variant-numeric: tabular-nums; }
+.legal__doc .step-body { display: grid; gap: 4px; }
+.legal__doc .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s3); }
+.legal__doc .col { display: grid; gap: 8px; align-content: start; }
+.legal__doc .col-head { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 2px solid var(--gold); }
+.legal__doc .col-dont .col-head { border-bottom-color: var(--pod); }
+.legal__doc .col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.legal__doc .col li { padding-left: 16px; position: relative; margin: 0; }
+.legal__doc .col li::before { position: absolute; left: 0; top: 0; font-weight: 600; }
+.legal__doc .col-do li::before { content: "+"; color: var(--gold-deep); }
+.legal__doc .col-dont li::before { content: "\2013"; color: var(--pod); }
+.legal__doc .hooks { display: grid; gap: 10px; }
+.legal__doc .hook { border-left: 2px solid var(--gold); padding: 8px 12px; display: grid; gap: 4px; background: var(--cream); border-radius: 0 var(--radius) var(--radius) 0; }
+.legal__doc .hook q { font-weight: 500; quotes: "\201C" "\201D"; }
+.legal__doc .table-wrap { overflow-x: auto; }
+.legal__doc td .sku { font-weight: 600; display: block; }
+.legal__doc td .note { display: block; margin-top: 2px; }
+.legal__doc td.price { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.legal__doc .stamp { background: var(--ink); color: #FFFFFF; padding: var(--s3); border-radius: var(--radius); display: grid; gap: 8px; --t2: #E4D6BF; }
+.legal__doc .stamp :is(h3, p, strong) { color: #FFFFFF; font-weight: 500; }
+.legal__doc .stamp strong { font-weight: 600; }
+.legal__doc .sheet footer { display: grid; gap: 10px; padding-top: var(--s3); border-top: 2px solid #000; }
+.legal__doc .contact { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.legal__doc .contact a { text-decoration: none; border-bottom: 1px solid var(--gold); font-weight: 500; }
 .legal__doc .note { border-left: 1px solid var(--gold); padding-left: var(--s2); margin-top: var(--s2); color: var(--t2); }
 .legal__doc a { color: #000; }
 
@@ -292,10 +373,23 @@ a:hover { text-decoration-color: currentColor; }
   .act { padding-left: var(--gutter-vine); }
   .spread { padding-inline: 8px 24px; }
   .title { padding-inline: 8px 24px; }
-  .intertitle { padding-inline: 8px 24px; }
+  .intertitle { padding-inline: calc(var(--gutter-vine) + 8px) 24px; }
   .foot { padding-inline: 8px 24px; }
-  .chapter { padding-block: 56px; }
+  .chapter { padding-block: 40px; }
   .display { max-width: none; }
+  .photos--farm .photo--lulu { width: 84%; margin-top: var(--s1); }
+  .layers__frame { aspect-ratio: 4 / 5; }
+  .layers__front { width: 46%; }
+  .rail-act { --rail-h: 54svh; }
+  /* on a phone no photograph is wider than the screen, so its caption is never off the left edge while the photograph is still in view */
+  .rail__item { grid-template-rows: auto auto; align-self: center; }
+  .rail__item picture, .rail__item img { height: auto; width: auto; max-width: calc(100vw - 48px); max-height: var(--rail-h); }
+  .rail { padding-left: calc(var(--gutter-vine) + 48px); gap: 16px; }
+  .rail__lead { width: min(20rem, 78vw); }
+  .rail__end { width: 24px; }
+  .faces__grid { grid-template-columns: 1fr; padding-inline: 8px 24px; }
+  .faces__a { grid-row: auto; }
+  .act.rail-act .display { max-width: none; }
   .vine__stem { stroke-width: 2; }
   .vine__node { width: 44px; height: 44px; }
   .vine__glyph { width: 12px; height: 12px; }
@@ -317,6 +411,10 @@ a:hover { text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) {
   .vine__stem { stroke-dashoffset: 0 !important; }
   .vine__leaves path { opacity: 1; transition: none; }
+  .vine__leaf { transform: none; transition: none; }
+  .rail__hint { display: block; }
+  .rail__lead { width: min(18rem, 52vw); }
+  .layers__front { filter: none; }
   .vine__glyph { transform: scale(1) !important; opacity: 1; transition: none; }
   .button { transition: none; }
 }

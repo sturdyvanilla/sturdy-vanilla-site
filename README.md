@@ -15,7 +15,9 @@ will only be bought once the venture is making money.
   `scrollcraft.js` and `scrollcraft.css` are the engine and are never edited here.
 - `privacy.html`, `terms.html`: the small print. Registered with TikTok, so
   these URLs must keep resolving. The page opens them in a dialog.
-- `creators.html`: the creator brief (noindex, handed out by link).
+- `creators.html`: the creator brief (noindex, handed out by link). The page opens it
+  in the same dialog as the small print; the standalone URL still works.
 - `style.css`: the stylesheet for the small-print pages.
-- `assets/`: fonts, images, the short clips.
+- `assets/`: fonts, images, the short clips. The estate photographs are Lulu Sturdy's
+  (ndali.net), web-sized by `lab/src/site-images.py` in the build folder.
 - `device-diag.html`: a phone diagnostic for the scrub clip (noindex).
