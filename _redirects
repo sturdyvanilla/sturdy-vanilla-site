@@ -1,0 +1,2 @@
+# The old GitHub Pages address had a /sturdy-vanilla-site prefix. 404.html still uses it.
+/sturdy-vanilla-site/* /:splat 301

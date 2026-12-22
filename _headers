@@ -1,0 +1,11 @@
+# Read by Cloudflare only; GitHub Pages ignores this file.
+/*
+  X-Content-Type-Options: nosniff
+
+# Images, fonts and clips: keep in the browser for a day (file names are not versioned)
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# Keep the test address out of search results
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
