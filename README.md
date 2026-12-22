@@ -1,16 +1,17 @@
 # Sturdy Vanilla, the site
 
-One scroll-driven page for Sturdy Vanilla, served by GitHub Pages, plus the
+One scroll-driven page for Sturdy Vanilla, served by Cloudflare, plus the
 privacy policy and terms that TikTok's developer audit requires and the
 creator brief that creators are sent by link.
 
 No cookies, no analytics, no third-party fonts or scripts. The typeface
 (Fraunces, OFL) and the scroll engine are served from this repository.
 
-Hosting is moving to Cloudflare Workers (static assets, no server code). Once the
-repository is connected, Cloudflare deploys every push to `main`. The GitHub Pages
-copy at `sturdyvanilla.github.io/sturdy-vanilla-site/` stays up until the Cloudflare
-one is proven.
+Live at https://sturdyvanilla.com, hosted on Cloudflare Workers (static assets, no
+server code). Cloudflare deploys every push to `main` and builds a preview for other
+branches. `www` redirects to the main address. The GitHub Pages copy at
+`sturdyvanilla.github.io/sturdy-vanilla-site/` stays up because its privacy and terms
+addresses are registered with TikTok.
 
 - `wrangler.jsonc`: the Cloudflare settings. `.assetsignore` lists the repository
   files that are never published.
