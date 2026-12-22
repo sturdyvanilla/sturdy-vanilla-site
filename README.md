@@ -7,9 +7,15 @@ creator brief that creators are sent by link.
 No cookies, no analytics, no third-party fonts or scripts. The typeface
 (Fraunces, OFL) and the scroll engine are served from this repository.
 
-Hosted on `sturdyvanilla.github.io`, deliberately not attached to a domain.
-Sturdy Vanilla stays separate from the other domains Joe owns, and a domain
-will only be bought once the venture is making money.
+Hosting is moving to Cloudflare Workers (static assets, no server code). Once the
+repository is connected, Cloudflare deploys every push to `main`. The GitHub Pages
+copy at `sturdyvanilla.github.io/sturdy-vanilla-site/` stays up until the Cloudflare
+one is proven.
+
+- `wrangler.jsonc`: the Cloudflare settings. `.assetsignore` lists the repository
+  files that are never published.
+- `_headers`, `_redirects`: caching and the old GitHub Pages paths. Cloudflare only.
+- Test locally with `npx wrangler dev`.
 
 - `index.html`, `site.css`, `site.js`: the page. Built with scroll-craft;
   `scrollcraft.js` and `scrollcraft.css` are the engine and are never edited here.
