@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "preview_urls": true,
+  // Required for branch previews; empty because they need no settings of their own.
+  "previews": {},
   "assets": {
     // The site is plain HTML in the repo root. .assetsignore keeps repo files private to the repo.
     "directory": ".",
