@@ -26,7 +26,7 @@ addresses are registered with TikTok.
 - `creators.html`: the creator brief (noindex, handed out by link). The page opens it
   in the same dialog as the small print; the standalone URL still works.
 - `analytics.js`, `consent.css`: the cookie question, Google Analytics and the click events
-  (`shop_click`, `tiktok_profile_click`, `contact_click`). An empty `GA_ID` turns all of it
+  (`tiktok_shop_click`, `tiktok_profile_click`, `email_click`, `whatsapp_click`). An empty `GA_ID` turns all of it
   off. If what it collects changes, change `privacy.html` too.
 - `style.css`: the stylesheet for the small-print pages.
 - `assets/`: fonts, images, the short clips. The estate photographs are Lulu Sturdy's

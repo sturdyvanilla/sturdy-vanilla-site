@@ -73,10 +73,10 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var name = null, params = { link_place: placeOf(a), link_text: a.textContent.trim().slice(0, 100) };
-    if (a.hostname === 'shop.tiktok.com') name = 'shop_click';
+    if (a.hostname === 'shop.tiktok.com') name = 'tiktok_shop_click';
     else if (/(^|\.)tiktok\.com$/.test(a.hostname)) name = 'tiktok_profile_click';
-    else if (a.protocol === 'mailto:') { name = 'contact_click'; params.method = 'email'; }
-    else if (a.hostname === 'wa.me') { name = 'contact_click'; params.method = 'whatsapp'; }
+    else if (a.protocol === 'mailto:') name = 'email_click';
+    else if (a.hostname === 'wa.me') name = 'whatsapp_click';
     if (!name) return;
     params.transport_type = 'beacon';          /* survives leaving the page */
     gtag('event', name, params);
@@ -87,13 +87,13 @@
     if (!bar) {
       bar = document.createElement('section');
       bar.className = 'consent';
-      bar.setAttribute('aria-label', 'Cookie choices');
+      bar.setAttribute('aria-label', 'Cookie settings');
       bar.innerHTML =
         '<p>Can we count your visit? Google Analytics uses cookies to show us which pages and buttons get used. ' +
         'It stays off unless you say yes. <a href="privacy.html">Privacy</a></p>' +
         '<div class="consent__buttons">' +
-        '<button type="button" data-answer="yes">Yes, that\'s fine</button>' +
-        '<button type="button" data-answer="no">No, thanks</button></div>';
+        '<button type="button" data-answer="no">No, thanks</button>' +
+        '<button type="button" data-answer="yes">Yes, that\'s fine</button></div>';
       bar.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-answer]');
         if (!b) return;
