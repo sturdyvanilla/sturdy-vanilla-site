@@ -1,0 +1,20 @@
+/* The cookie question. Same panel as the small print: ivory, gold rule, black type in both
+   colour schemes. The two answers look the same on purpose: neither is the favoured one. */
+.consent {
+  position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px;
+  max-width: 34rem; margin: 0 auto; padding: 16px 24px 24px;
+  background: #F7F1E1; color: #000; border-radius: 4px;
+  box-shadow: 0 0 0 1px #C4A46A, 0 24px 60px -20px rgba(20,16,12,.5);
+  font-size: 16px; line-height: 1.5;
+}
+.consent[hidden] { display: none; }
+.consent p { margin: 0; max-width: none; color: #000; font-weight: 400; }
+.consent a { color: #000; }
+.consent__buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.consent button {
+  flex: 1 1 10rem; min-height: 44px; padding: 8px 16px; cursor: pointer;
+  font: inherit; font-weight: 600; color: #000;
+  background: none; border: 1px solid #A8863F; border-radius: 4px;
+}
+.consent button:hover { background: #C4A46A; }
+.consent button:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
