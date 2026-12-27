@@ -4,7 +4,8 @@ One scroll-driven page for Sturdy Vanilla, served by Cloudflare, plus the
 privacy policy and terms that TikTok's developer audit requires and the
 creator brief that creators are sent by link.
 
-No cookies, no analytics, no third-party fonts or scripts. The typeface
+No third-party fonts. Google Analytics loads only after a visitor agrees, and only on
+sturdyvanilla.com; until then the site sets no cookies and calls no third party. The typeface
 (Fraunces, OFL) and the scroll engine are served from this repository.
 
 Live at https://sturdyvanilla.com, hosted on Cloudflare Workers (static assets, no
@@ -24,6 +25,9 @@ addresses are registered with TikTok.
   these URLs must keep resolving. The page opens them in a dialog.
 - `creators.html`: the creator brief (noindex, handed out by link). The page opens it
   in the same dialog as the small print; the standalone URL still works.
+- `analytics.js`, `consent.css`: the cookie question, Google Analytics and the click events
+  (`shop_click`, `tiktok_profile_click`, `contact_click`). An empty `GA_ID` turns all of it
+  off. If what it collects changes, change `privacy.html` too.
 - `style.css`: the stylesheet for the small-print pages.
 - `assets/`: fonts, images, the short clips. The estate photographs are Lulu Sturdy's
   (ndali.net), web-sized by `lab/src/site-images.py` in the build folder.
