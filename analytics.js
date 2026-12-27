@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var GA_ID = '';                              /* the G-... measurement ID. Public, not a secret. Empty = everything off */
+  var GA_ID = 'G-YZD580D2XQ';                  /* the G-... measurement ID. Public, not a secret. Empty = everything off */
   var HOST = 'sturdyvanilla.com';              /* previews, local tests and the GitHub Pages copy are never counted */
   var KEY = 'sv-analytics-choice';
   var ASK_AGAIN_MS = 182 * 24 * 60 * 60 * 1000; /* six months */
