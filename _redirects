@@ -1,2 +1,13 @@
 # The old GitHub Pages address had a /sturdy-vanilla-site prefix. 404.html still uses it.
 /sturdy-vanilla-site/* /:splat 301
+
+# The old Wix shop's pages. Google and other sites still link to some of them.
+/our-story /#ch-farm 301
+/product-page/* /#ch-tins 301
+/category/* /#ch-tins 301
+/post/* / 301
+/blog / 301
+/faq / 301
+/privacy-policy /privacy 301
+/terms-and-conditions /terms 301
+/refund-policy /terms 301
